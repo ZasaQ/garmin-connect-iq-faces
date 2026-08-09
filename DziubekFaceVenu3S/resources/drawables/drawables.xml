@@ -2,4 +2,22 @@
     <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
     <bitmap id="IconBolt" filename="bolt_icon.svg" />
     <bitmap id="IconHeart" filename="heart_icon.svg" />
+    <bitmap id="turtle_1" filename="face_graphics/turtle_1.png" />
+    <bitmap id="turtle_2" filename="face_graphics/turtle_2.png" />
+    <bitmap id="turtle_3" filename="face_graphics/turtle_3.png" />
+    <bitmap id="turtle_4" filename="face_graphics/turtle_4.png" />
+    <bitmap id="turtle_5" filename="face_graphics/turtle_5.png" />
+    <bitmap id="turtle_6" filename="face_graphics/turtle_6.png" />
+    <bitmap id="turtle_7" filename="face_graphics/turtle_7.png" />
+    <bitmap id="turtle_8" filename="face_graphics/turtle_8.png" />
+    <bitmap id="turtle_9" filename="face_graphics/turtle_9.png" />
+    <bitmap id="turtle_10" filename="face_graphics/turtle_10.png" />
+    <bitmap id="turtle_11" filename="face_graphics/turtle_11.png" />
+    <bitmap id="turtle_12" filename="face_graphics/turtle_12.png" />
+    <bitmap id="turtle_13" filename="face_graphics/turtle_13.png" />
+    <bitmap id="turtle_14" filename="face_graphics/turtle_14.png" />
+    <bitmap id="turtle_15" filename="face_graphics/turtle_15.png" />
+    <bitmap id="turtle_16" filename="face_graphics/turtle_16.png" />
+    <bitmap id="turtle_17" filename="face_graphics/turtle_17.png" />
+    <bitmap id="turtle_18" filename="face_graphics/turtle_18.png" />
 </drawables>

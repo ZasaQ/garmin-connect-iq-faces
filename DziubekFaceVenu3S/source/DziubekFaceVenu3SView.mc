@@ -10,10 +10,18 @@ import Toybox.Activity;
 
 class DziubekFaceVenu3SView extends WatchUi.WatchFace {
 
-    const DAY_NAMES = ["Nd", "Pon", "Wt", "Śr", "Czw", "Pt", "Sob"]; 
+    const DAY_NAMES = ["Nd", "Pon", "Wt", "Śr", "Czw", "Pt", "Sob"];
+    const TURTLE_CHANGE_INTERVAL = 3;
     
     var stepsIcon;
     var heartIcon;
+    
+    var turtleToShow as WatchUi.BitmapResource or Null; 
+    
+    var showTurtle = true;
+    var lastTurtleChangeTime = 0;
+    var turtleBitmaps = [];
+    var currentTurtleIndex = 0;
 
     function initialize() {
         WatchFace.initialize();
@@ -24,6 +32,32 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         
         stepsIcon = WatchUi.loadResource(Rez.Drawables.IconBolt);
         heartIcon = WatchUi.loadResource(Rez.Drawables.IconHeart);
+
+        // Load all turtle drawables into an array so we can cycle through them.
+        var ids = [
+            Rez.Drawables.turtle_1, Rez.Drawables.turtle_2, Rez.Drawables.turtle_3,
+            Rez.Drawables.turtle_4, Rez.Drawables.turtle_5, Rez.Drawables.turtle_6,
+            Rez.Drawables.turtle_7, Rez.Drawables.turtle_8, Rez.Drawables.turtle_9,
+            Rez.Drawables.turtle_10, Rez.Drawables.turtle_11, Rez.Drawables.turtle_12,
+            Rez.Drawables.turtle_13, Rez.Drawables.turtle_14, Rez.Drawables.turtle_15,
+            Rez.Drawables.turtle_16, Rez.Drawables.turtle_17, Rez.Drawables.turtle_18
+        ];
+        turtleBitmaps = [];
+        for (var i = 0; i < ids.size(); i++) {
+            try {
+                turtleBitmaps.add(WatchUi.loadResource(ids[i]));
+            } catch (ex) {
+                // ignore missing resources
+            }
+        }
+        if (turtleBitmaps.size() > 0) {
+            currentTurtleIndex = 0;
+            turtleToShow = turtleBitmaps[currentTurtleIndex] as WatchUi.BitmapResource;
+        } else {
+            turtleToShow = null;
+        }
+        showTurtle = true;
+        lastTurtleChangeTime = Time.now().value();
     }
 
     function onShow() as Void {
@@ -37,7 +71,31 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         var centerX = width / 2;
         var centerY = height / 2;
 
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        // Cycle turtle image every TURTLE_CHANGE_INTERVAL seconds.
+        var nowSec = Time.now().value();
+        if (showTurtle && turtleBitmaps.size() > 0) {
+            var elapsed = nowSec - lastTurtleChangeTime; 
+            if (elapsed >= TURTLE_CHANGE_INTERVAL) {
+                currentTurtleIndex = (currentTurtleIndex + 1) % turtleBitmaps.size();
+                turtleToShow = turtleBitmaps[currentTurtleIndex] as WatchUi.BitmapResource; 
+                lastTurtleChangeTime = nowSec;
+            }
+        }
+
+        // Render the turtle graphic behind the watch text and icons.
+        if (showTurtle && turtleToShow != null) {
+            var tw = 32;
+            var th = 32;
+            try {
+                if (turtleToShow.getWidth() != null) { tw = turtleToShow.getWidth(); }
+                if (turtleToShow.getHeight() != null) { th = turtleToShow.getHeight(); }
+            } catch (ex) {
+
+            }
+            var tx = centerX - (tw / 2);
+            var ty = centerY - (th / 2);
+            dc.drawBitmap(tx, ty, turtleToShow);
+        }
 
         var timeFormat = "$1$:$2$";
         var clockTime = System.getClockTime();
@@ -52,6 +110,8 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
             hours = hours.format("%02d");
         }
         var timeString = Lang.format(timeFormat, [hours, clockTime.min.format("%02d")]);
+
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
 
         dc.drawText(centerX, height * 0.15, Graphics.FONT_NUMBER_MEDIUM, timeString,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -106,11 +166,4 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
 
     function onHide() as Void {
     }
-
-    function onExitSleep() as Void {
-    }
-
-    function onEnterSleep() as Void {
-    }
-
 }

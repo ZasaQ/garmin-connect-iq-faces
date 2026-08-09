@@ -13,6 +13,11 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
     const DAY_NAMES = ["Nd", "Pon", "Wt", "Śr", "Czw", "Pt", "Sob"];
     const TURTLE_CHANGE_INTERVAL = 3;
     
+    const PERIOD_MORNING = 0;
+    const PERIOD_AFTERNOON = 1;
+    const PERIOD_EVENING = 2;
+    const PERIOD_NIGHT = 3;
+    
     var stepsIcon;
     var heartIcon;
     
@@ -20,8 +25,15 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
     
     var showTurtle = true;
     var lastTurtleChangeTime = 0;
+    
+    var morningIds = [];
+    var afternoonIds = [];
+    var eveningIds = [];
+    var nightIds = [];
+    
     var turtleBitmaps = [];
     var currentTurtleIndex = 0;
+    var currentPeriod = -1;
 
     function initialize() {
         WatchFace.initialize();
@@ -32,32 +44,93 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         
         stepsIcon = WatchUi.loadResource(Rez.Drawables.IconBolt);
         heartIcon = WatchUi.loadResource(Rez.Drawables.IconHeart);
-
-        // Load all turtle drawables into an array so we can cycle through them.
-        var ids = [
-            Rez.Drawables.turtle_1, Rez.Drawables.turtle_2, Rez.Drawables.turtle_3,
-            Rez.Drawables.turtle_4, Rez.Drawables.turtle_5, Rez.Drawables.turtle_6,
-            Rez.Drawables.turtle_7, Rez.Drawables.turtle_8, Rez.Drawables.turtle_9,
-            Rez.Drawables.turtle_10, Rez.Drawables.turtle_11, Rez.Drawables.turtle_12,
-            Rez.Drawables.turtle_13, Rez.Drawables.turtle_14, Rez.Drawables.turtle_15,
-            Rez.Drawables.turtle_16, Rez.Drawables.turtle_17, Rez.Drawables.turtle_18
+        
+        morningIds = [
+            Rez.Drawables.turtle_1, 
+            Rez.Drawables.turtle_2 
+            // etc...
         ];
-        turtleBitmaps = [];
-        for (var i = 0; i < ids.size(); i++) {
-            try {
-                turtleBitmaps.add(WatchUi.loadResource(ids[i]));
-            } catch (ex) {
-                // ignore missing resources
-            }
-        }
-        if (turtleBitmaps.size() > 0) {
-            currentTurtleIndex = 0;
-            turtleToShow = turtleBitmaps[currentTurtleIndex] as WatchUi.BitmapResource;
-        } else {
-            turtleToShow = null;
-        }
+        
+        afternoonIds = [
+            Rez.Drawables.turtle_3, 
+            Rez.Drawables.turtle_4
+            // etc...
+        ];
+        
+        eveningIds = [
+            Rez.Drawables.turtle_5, 
+            Rez.Drawables.turtle_6
+            // etc...
+        ];
+        
+        nightIds = [
+            Rez.Drawables.turtle_7, 
+            Rez.Drawables.turtle_8
+            // etc...
+        ];
+
         showTurtle = true;
         lastTurtleChangeTime = Time.now().value();
+        
+        var clockTime = System.getClockTime();
+        checkAndUpdatePeriod(clockTime.hour);
+    }
+
+    function checkAndUpdatePeriod(hour as Number) as Void {
+        var newPeriod = PERIOD_NIGHT; // Domyślnie noc
+        
+        if (hour >= 6 && hour < 12) {
+            newPeriod = PERIOD_MORNING;       // 6:00 - 11:59 - MORNING
+        } else if (hour >= 12 && hour < 18) {
+            newPeriod = PERIOD_AFTERNOON;     // 12:00 - 17:59 - AFTERNOON
+        } else if (hour >= 18 && hour < 22) {
+            newPeriod = PERIOD_EVENING;       // 18:00 - 21:59 - EVENING
+        } else {
+            newPeriod = PERIOD_NIGHT;         // 22:00 - 5:59 - NIGHT
+        }
+
+        if (newPeriod != currentPeriod) {
+            currentPeriod = newPeriod;
+            
+            var idsToLoad = [];
+            if (currentPeriod == PERIOD_MORNING) { idsToLoad = morningIds; }
+            else if (currentPeriod == PERIOD_AFTERNOON) { idsToLoad = afternoonIds; }
+            else if (currentPeriod == PERIOD_EVENING) { idsToLoad = eveningIds; }
+            else { idsToLoad = nightIds; }
+
+            turtleBitmaps = []; 
+            
+            for (var i = 0; i < idsToLoad.size(); i++) {
+                try {
+                    turtleBitmaps.add(WatchUi.loadResource(idsToLoad[i]));
+                } catch (ex) {
+                    // ignore missing resources
+                }
+            }
+            
+            if (turtleBitmaps.size() > 0) {
+                currentTurtleIndex = 0;
+                turtleToShow = turtleBitmaps[currentTurtleIndex] as WatchUi.BitmapResource;
+            } else {
+                turtleToShow = null;
+            }
+            lastTurtleChangeTime = Time.now().value();
+        }
+    }
+
+    function changeTurtle() as Void {
+        if (turtleBitmaps.size() > 0) {
+            currentTurtleIndex = (currentTurtleIndex + 1) % turtleBitmaps.size();
+            turtleToShow = turtleBitmaps[currentTurtleIndex] as WatchUi.BitmapResource; 
+            lastTurtleChangeTime = Time.now().value();
+        }
+    }
+
+    function onExitSleep() as Void {
+        changeTurtle();
+    }
+
+    function onEnterSleep() as Void {
     }
 
     function onShow() as Void {
@@ -70,15 +143,17 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         var height = dc.getHeight();
         var centerX = width / 2;
         var centerY = height / 2;
+        
+        var clockTime = System.getClockTime();
+        var hours = clockTime.hour;
+        
+        checkAndUpdatePeriod(hours);
 
-        // Cycle turtle image every TURTLE_CHANGE_INTERVAL seconds.
         var nowSec = Time.now().value();
         if (showTurtle && turtleBitmaps.size() > 0) {
             var elapsed = nowSec - lastTurtleChangeTime; 
             if (elapsed >= TURTLE_CHANGE_INTERVAL) {
-                currentTurtleIndex = (currentTurtleIndex + 1) % turtleBitmaps.size();
-                turtleToShow = turtleBitmaps[currentTurtleIndex] as WatchUi.BitmapResource; 
-                lastTurtleChangeTime = nowSec;
+                changeTurtle();
             }
         }
 
@@ -98,8 +173,6 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         }
 
         var timeFormat = "$1$:$2$";
-        var clockTime = System.getClockTime();
-        var hours = clockTime.hour;
         
         if (!System.getDeviceSettings().is24Hour) {
             if (hours > 12) {

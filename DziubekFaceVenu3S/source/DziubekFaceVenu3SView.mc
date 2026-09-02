@@ -11,7 +11,7 @@ import Toybox.Activity;
 class DziubekFaceVenu3SView extends WatchUi.WatchFace {
 
     const DAY_NAMES = ["Nd", "Pon", "Wt", "Śr", "Czw", "Pt", "Sob"];
-    const TURTLE_CHANGE_INTERVAL = 3;
+    const TURTLE_CHANGE_INTERVAL = 600;
     
     const PERIOD_MORNING = 0;
     const PERIOD_AFTERNOON = 1;
@@ -46,27 +46,34 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         heartIcon = WatchUi.loadResource(Rez.Drawables.IconHeart);
         
         morningIds = [
-            Rez.Drawables.turtle_1, 
-            Rez.Drawables.turtle_2 
-            // etc...
+            Rez.Drawables.turtle_morning_1,
+            Rez.Drawables.turtle_morning_2,
+            Rez.Drawables.turtle_morning_3,
+            Rez.Drawables.turtle_morning_4, 
         ];
         
         afternoonIds = [
-            Rez.Drawables.turtle_3, 
-            Rez.Drawables.turtle_4
-            // etc...
+            Rez.Drawables.turtle_afternoon_1,
+            Rez.Drawables.turtle_afternoon_2,
+            Rez.Drawables.turtle_afternoon_3,
+            Rez.Drawables.turtle_afternoon_4,
+            Rez.Drawables.turtle_afternoon_5,
+            Rez.Drawables.turtle_afternoon_6
         ];
         
         eveningIds = [
-            Rez.Drawables.turtle_5, 
-            Rez.Drawables.turtle_6
-            // etc...
+            Rez.Drawables.turtle_evening_1,
+            Rez.Drawables.turtle_evening_2,
+            Rez.Drawables.turtle_evening_3,
+            Rez.Drawables.turtle_evening_4,
         ];
         
         nightIds = [
-            Rez.Drawables.turtle_7, 
-            Rez.Drawables.turtle_8
-            // etc...
+            Rez.Drawables.turtle_night_1
+            // Rez.Drawables.turtle_night_2,
+            // Rez.Drawables.turtle_night_3,
+            // Rez.Drawables.turtle_night_4,
+            // Rez.Drawables.turtle_night_5
         ];
 
         showTurtle = true;

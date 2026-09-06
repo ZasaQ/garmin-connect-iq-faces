@@ -42,7 +42,7 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
     function onLayout(dc as Dc) as Void {
         setLayout(Rez.Layouts.WatchFace(dc));
         
-        stepsIcon = WatchUi.loadResource(Rez.Drawables.IconBolt);
+        stepsIcon = WatchUi.loadResource(Rez.Drawables.IconShoes);
         heartIcon = WatchUi.loadResource(Rez.Drawables.IconHeart);
         
         morningIds = [
@@ -199,7 +199,7 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         var steps = ActivityMonitor.getInfo().steps;
         if (steps == null) { steps = 0; }
         var stepsText = steps.toString();
-        var stepsX = width * 0.05; 
+        var stepsX = width * 0.08; 
         
         dc.drawText(stepsX, centerY, Graphics.FONT_MEDIUM, stepsText,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -212,7 +212,7 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
 
         var hr = getHeartRate();
         var hrText = (hr == null) ? "--" : hr.toString();
-        var hrX = width * 0.85; 
+        var hrX = width * 0.82; 
         
         dc.drawText(hrX, centerY, Graphics.FONT_MEDIUM, hrText,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);

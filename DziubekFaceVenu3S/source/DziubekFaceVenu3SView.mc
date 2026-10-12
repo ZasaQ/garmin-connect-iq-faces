@@ -11,7 +11,7 @@ import Toybox.Activity;
 class DziubekFaceVenu3SView extends WatchUi.WatchFace {
 
     const DAY_NAMES = ["Nd", "Pon", "Wt", "Śr", "Czw", "Pt", "Sob"];
-    const TURTLE_CHANGE_INTERVAL = 600;
+    const TURTLE_CHANGE_INTERVAL = 6000;
     
     const PERIOD_MORNING = 0;
     const PERIOD_AFTERNOON = 1;
@@ -20,6 +20,8 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
     
     var stepsIcon;
     var heartIcon;
+    var stepsIconWidth = 24;
+    var heartIconWidth = 24;
     
     var turtleToShow as WatchUi.BitmapResource or Null; 
     
@@ -44,6 +46,8 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         
         stepsIcon = WatchUi.loadResource(Rez.Drawables.IconShoes);
         heartIcon = WatchUi.loadResource(Rez.Drawables.IconHeart);
+        stepsIconWidth = stepsIcon.getWidth();
+        heartIconWidth = heartIcon.getWidth();
         
         morningIds = [
             Rez.Drawables.turtle_morning_1,
@@ -199,29 +203,25 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         var steps = ActivityMonitor.getInfo().steps;
         if (steps == null) { steps = 0; }
         var stepsText = steps.toString();
-        var stepsX = width * 0.08; 
-        
-        dc.drawText(stepsX, centerY, Graphics.FONT_MEDIUM, stepsText,
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-            
-        var stepsTextWidth = dc.getTextWidthInPixels(stepsText, Graphics.FONT_MEDIUM);
-        var iconStepsX = stepsX + (stepsTextWidth / 2) + 5; 
+
+        var iconStepsX = width * 0.05;
         var iconStepsY = centerY - 15;
-        
         dc.drawBitmap(iconStepsX, iconStepsY, stepsIcon);
+
+        var stepsTextX = iconStepsX + stepsIconWidth + 6;
+        dc.drawText(stepsTextX, centerY, Graphics.FONT_MEDIUM, stepsText,
+            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
 
         var hr = getHeartRate();
         var hrText = (hr == null) ? "--" : hr.toString();
-        var hrX = width * 0.82; 
-        
-        dc.drawText(hrX, centerY, Graphics.FONT_MEDIUM, hrText,
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-            
-        var hrTextWidth = dc.getTextWidthInPixels(hrText, Graphics.FONT_MEDIUM);
-        var iconHrX = hrX + (hrTextWidth / 2) + 5;
-        var iconHrY = centerY - 15; 
-        
+
+        var iconHrX = (width * 0.95) - heartIconWidth;
+        var iconHrY = centerY - 15;
         dc.drawBitmap(iconHrX, iconHrY, heartIcon);
+
+        var hrTextX = iconHrX - 6;
+        dc.drawText(hrTextX, centerY, Graphics.FONT_MEDIUM, hrText,
+            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
 
         var now = Gregorian.info(Time.now(), Time.FORMAT_SHORT); 
         var dayName = DAY_NAMES[now.day_of_week - 1];

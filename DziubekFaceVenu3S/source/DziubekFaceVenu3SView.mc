@@ -12,6 +12,7 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
 
     const DAY_NAMES = ["Nd", "Pon", "Wt", "Śr", "Czw", "Pt", "Sob"];
     const TURTLE_CHANGE_INTERVAL = 6000;
+    const SAFARI = true;
     
     const PERIOD_MORNING = 0;
     const PERIOD_AFTERNOON = 1;
@@ -49,36 +50,61 @@ class DziubekFaceVenu3SView extends WatchUi.WatchFace {
         stepsIconWidth = stepsIcon.getWidth();
         heartIconWidth = heartIcon.getWidth();
         
-        morningIds = [
-            Rez.Drawables.turtle_morning_1,
-            Rez.Drawables.turtle_morning_2,
-            Rez.Drawables.turtle_morning_3,
-            Rez.Drawables.turtle_morning_4, 
-        ];
-        
-        afternoonIds = [
-            Rez.Drawables.turtle_afternoon_1,
-            Rez.Drawables.turtle_afternoon_2,
-            Rez.Drawables.turtle_afternoon_3,
-            Rez.Drawables.turtle_afternoon_4,
-            Rez.Drawables.turtle_afternoon_5,
-            Rez.Drawables.turtle_afternoon_6
-        ];
-        
-        eveningIds = [
-            Rez.Drawables.turtle_evening_1,
-            Rez.Drawables.turtle_evening_2,
-            Rez.Drawables.turtle_evening_3,
-            Rez.Drawables.turtle_evening_4,
-        ];
-        
-        nightIds = [
-            Rez.Drawables.turtle_night_1
-            // Rez.Drawables.turtle_night_2,
-            // Rez.Drawables.turtle_night_3,
-            // Rez.Drawables.turtle_night_4,
-            // Rez.Drawables.turtle_night_5
-        ];
+        if (SAFARI) {
+            morningIds = [
+                Rez.Drawables.turtle_safari_morning_1,
+                Rez.Drawables.turtle_safari_morning_2,
+                Rez.Drawables.turtle_safari_morning_3,
+                Rez.Drawables.turtle_safari_morning_4
+            ];
+
+            afternoonIds = [
+                Rez.Drawables.turtle_safari_afternoon_1,
+                Rez.Drawables.turtle_safari_afternoon_2,
+                Rez.Drawables.turtle_safari_afternoon_3,
+                Rez.Drawables.turtle_safari_afternoon_4,
+                Rez.Drawables.turtle_safari_afternoon_5
+            ];
+
+            eveningIds = [
+                Rez.Drawables.turtle_safari_evening_1,
+                Rez.Drawables.turtle_safari_evening_2,
+                Rez.Drawables.turtle_safari_evening_3
+            ];
+
+            nightIds = [
+                Rez.Drawables.turtle_safari_night_1,
+                Rez.Drawables.turtle_safari_night_2,
+                Rez.Drawables.turtle_safari_night_3
+            ];
+        } else {
+            morningIds = [
+                Rez.Drawables.turtle_morning_1,
+                Rez.Drawables.turtle_morning_2,
+                Rez.Drawables.turtle_morning_3,
+                Rez.Drawables.turtle_morning_4
+            ];
+
+            afternoonIds = [
+                Rez.Drawables.turtle_afternoon_1,
+                Rez.Drawables.turtle_afternoon_2,
+                Rez.Drawables.turtle_afternoon_3,
+                Rez.Drawables.turtle_afternoon_4,
+                Rez.Drawables.turtle_afternoon_5,
+                Rez.Drawables.turtle_afternoon_6
+            ];
+
+            eveningIds = [
+                Rez.Drawables.turtle_evening_1,
+                Rez.Drawables.turtle_evening_2,
+                Rez.Drawables.turtle_evening_3,
+                Rez.Drawables.turtle_evening_4
+            ];
+
+            nightIds = [
+                Rez.Drawables.turtle_night_1
+            ];
+        }
 
         showTurtle = true;
         lastTurtleChangeTime = Time.now().value();

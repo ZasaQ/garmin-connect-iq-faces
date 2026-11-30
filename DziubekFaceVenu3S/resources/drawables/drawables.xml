@@ -36,8 +36,19 @@
     <bitmap id="turtle_evening_3" filename="face_graphics/evening/turtle_evening_3.jpg" />
     <bitmap id="turtle_evening_4" filename="face_graphics/evening/turtle_evening_4.jpg" />
     <bitmap id="turtle_night_1" filename="face_graphics/night/turtle_night_1.jpg" />
-    <!-- <bitmap id="turtle_night_2" filename="face_graphics/night/turtle_night_2.jpg" />
-    <bitmap id="turtle_night_3" filename="face_graphics/night/turtle_night_3.jpg" />
-    <bitmap id="turtle_night_4" filename="face_graphics/night/turtle_night_4.jpg" />
-    <bitmap id="turtle_night_5" filename="face_graphics/night/turtle_night_5.jpg" /> -->
+    <bitmap id="turtle_safari_morning_1" filename="face_graphics/safari/morning/turtle_safari_morning_1.png" />
+    <bitmap id="turtle_safari_morning_2" filename="face_graphics/safari/morning/turtle_safari_morning_2.png" />
+    <bitmap id="turtle_safari_morning_3" filename="face_graphics/safari/morning/turtle_safari_morning_3.png" />
+    <bitmap id="turtle_safari_morning_4" filename="face_graphics/safari/morning/turtle_safari_morning_4.png" />
+    <bitmap id="turtle_safari_afternoon_1" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_1.png" />
+    <bitmap id="turtle_safari_afternoon_2" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_2.png" />
+    <bitmap id="turtle_safari_afternoon_3" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_3.png" />
+    <bitmap id="turtle_safari_afternoon_4" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_4.png" />
+    <bitmap id="turtle_safari_afternoon_5" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_5.png" />
+    <bitmap id="turtle_safari_evening_1" filename="face_graphics/safari/evening/turtle_safari_evening_1.png" />
+    <bitmap id="turtle_safari_evening_2" filename="face_graphics/safari/evening/turtle_safari_evening_2.png" />
+    <bitmap id="turtle_safari_evening_3" filename="face_graphics/safari/evening/turtle_safari_evening_3.png" />
+    <bitmap id="turtle_safari_night_1" filename="face_graphics/safari/night/turtle_safari_night_1.png" />
+    <bitmap id="turtle_safari_night_2" filename="face_graphics/safari/night/turtle_safari_night_2.png" />
+    <bitmap id="turtle_safari_night_3" filename="face_graphics/safari/night/turtle_safari_night_3.png" />
 </drawables>

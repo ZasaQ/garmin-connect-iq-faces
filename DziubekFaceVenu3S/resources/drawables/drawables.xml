@@ -12,6 +12,7 @@
     <bitmap id="turtle_7" filename="face_graphics/old/turtle_7.png" />
     <bitmap id="turtle_8" filename="face_graphics/old/turtle_8.png" />
     <bitmap id="turtle_9" filename="face_graphics/old/turtle_9.png" />
+
     <bitmap id="turtle_10" filename="face_graphics/old/turtle_10.png" />
     <bitmap id="turtle_11" filename="face_graphics/old/turtle_11.png" />
     <bitmap id="turtle_12" filename="face_graphics/old/turtle_12.png" />
@@ -21,34 +22,80 @@
     <bitmap id="turtle_16" filename="face_graphics/old/turtle_16.png" />
     <bitmap id="turtle_17" filename="face_graphics/old/turtle_17.png" />
     <bitmap id="turtle_18" filename="face_graphics/old/turtle_18.png" />
+
     <bitmap id="turtle_morning_1" filename="face_graphics/morning/turtle_morning_1.jpg" />
     <bitmap id="turtle_morning_2" filename="face_graphics/morning/turtle_morning_2.jpg" />
     <bitmap id="turtle_morning_3" filename="face_graphics/morning/turtle_morning_3.jpg" />
     <bitmap id="turtle_morning_4" filename="face_graphics/morning/turtle_morning_4.jpg" />
+
     <bitmap id="turtle_afternoon_1" filename="face_graphics/afternoon/turtle_afternoon_1.jpg" />
     <bitmap id="turtle_afternoon_2" filename="face_graphics/afternoon/turtle_afternoon_2.jpg" />
     <bitmap id="turtle_afternoon_3" filename="face_graphics/afternoon/turtle_afternoon_3.jpg" />
     <bitmap id="turtle_afternoon_4" filename="face_graphics/afternoon/turtle_afternoon_4.jpg" />
     <bitmap id="turtle_afternoon_5" filename="face_graphics/afternoon/turtle_afternoon_5.jpg" />
     <bitmap id="turtle_afternoon_6" filename="face_graphics/afternoon/turtle_afternoon_6.jpg" />
+
     <bitmap id="turtle_evening_1" filename="face_graphics/evening/turtle_evening_1.jpg" />
     <bitmap id="turtle_evening_2" filename="face_graphics/evening/turtle_evening_2.jpg" />
     <bitmap id="turtle_evening_3" filename="face_graphics/evening/turtle_evening_3.jpg" />
     <bitmap id="turtle_evening_4" filename="face_graphics/evening/turtle_evening_4.jpg" />
+    
     <bitmap id="turtle_night_1" filename="face_graphics/night/turtle_night_1.jpg" />
+
     <bitmap id="turtle_safari_morning_1" filename="face_graphics/safari/morning/turtle_safari_morning_1.png" />
     <bitmap id="turtle_safari_morning_2" filename="face_graphics/safari/morning/turtle_safari_morning_2.png" />
     <bitmap id="turtle_safari_morning_3" filename="face_graphics/safari/morning/turtle_safari_morning_3.png" />
     <bitmap id="turtle_safari_morning_4" filename="face_graphics/safari/morning/turtle_safari_morning_4.png" />
+
     <bitmap id="turtle_safari_afternoon_1" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_1.png" />
     <bitmap id="turtle_safari_afternoon_2" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_2.png" />
     <bitmap id="turtle_safari_afternoon_3" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_3.png" />
     <bitmap id="turtle_safari_afternoon_4" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_4.png" />
     <bitmap id="turtle_safari_afternoon_5" filename="face_graphics/safari/afternoon/turtle_safari_afternoon_5.png" />
+
     <bitmap id="turtle_safari_evening_1" filename="face_graphics/safari/evening/turtle_safari_evening_1.png" />
     <bitmap id="turtle_safari_evening_2" filename="face_graphics/safari/evening/turtle_safari_evening_2.png" />
     <bitmap id="turtle_safari_evening_3" filename="face_graphics/safari/evening/turtle_safari_evening_3.png" />
+
     <bitmap id="turtle_safari_night_1" filename="face_graphics/safari/night/turtle_safari_night_1.png" />
     <bitmap id="turtle_safari_night_2" filename="face_graphics/safari/night/turtle_safari_night_2.png" />
     <bitmap id="turtle_safari_night_3" filename="face_graphics/safari/night/turtle_safari_night_3.png" />
+
+    <bitmap id="turtle_winter_morning_1" filename="face_graphics/winter/morning/turtle_winter_morning_1.png" />
+    <bitmap id="turtle_winter_morning_2" filename="face_graphics/winter/morning/turtle_winter_morning_2.png" />
+    <bitmap id="turtle_winter_morning_3" filename="face_graphics/winter/morning/turtle_winter_morning_3.png" />
+    <bitmap id="turtle_winter_morning_4" filename="face_graphics/winter/morning/turtle_winter_morning_4.png" />
+    <bitmap id="turtle_winter_morning_5" filename="face_graphics/winter/morning/turtle_winter_morning_5.png" />
+    <bitmap id="turtle_winter_morning_6" filename="face_graphics/winter/morning/turtle_winter_morning_6.png" />
+    <bitmap id="turtle_winter_morning_7" filename="face_graphics/winter/morning/turtle_winter_morning_7.png" />
+
+    <bitmap id="turtle_winter_afternoon_1" filename="face_graphics/winter/afternoon/turtle_winter_afternoon_1.png" />
+    <bitmap id="turtle_winter_afternoon_2" filename="face_graphics/winter/afternoon/turtle_winter_afternoon_2.png" />
+    <bitmap id="turtle_winter_afternoon_3" filename="face_graphics/winter/afternoon/turtle_winter_afternoon_3.png" />
+    <bitmap id="turtle_winter_afternoon_4" filename="face_graphics/winter/afternoon/turtle_winter_afternoon_4.png" />
+    <bitmap id="turtle_winter_afternoon_5" filename="face_graphics/winter/afternoon/turtle_winter_afternoon_5.png" />
+    <bitmap id="turtle_winter_afternoon_6" filename="face_graphics/winter/afternoon/turtle_winter_afternoon_6.png" />
+    <bitmap id="turtle_winter_afternoon_7" filename="face_graphics/winter/afternoon/turtle_winter_afternoon_7.png" />
+    <bitmap id="turtle_winter_afternoon_8" filename="face_graphics/winter/afternoon/turtle_winter_afternoon_8.png" />
+    <bitmap id="turtle_winter_afternoon_9" filename="face_graphics/winter/afternoon/turtle_winter_afternoon_9.png" />
+
+    <bitmap id="turtle_winter_evening_1" filename="face_graphics/winter/evening/turtle_winter_evening_1.png" />
+    <bitmap id="turtle_winter_evening_2" filename="face_graphics/winter/evening/turtle_winter_evening_2.png" />
+    <bitmap id="turtle_winter_evening_3" filename="face_graphics/winter/evening/turtle_winter_evening_3.png" />
+    <bitmap id="turtle_winter_evening_4" filename="face_graphics/winter/evening/turtle_winter_evening_4.png" />
+    <bitmap id="turtle_winter_evening_5" filename="face_graphics/winter/evening/turtle_winter_evening_5.png" />
+    <bitmap id="turtle_winter_evening_6" filename="face_graphics/winter/evening/turtle_winter_evening_6.png" />
+    <bitmap id="turtle_winter_evening_7" filename="face_graphics/winter/evening/turtle_winter_evening_7.png" />
+    <bitmap id="turtle_winter_evening_8" filename="face_graphics/winter/evening/turtle_winter_evening_8.png" />
+    <bitmap id="turtle_winter_evening_9" filename="face_graphics/winter/evening/turtle_winter_evening_9.png" />
+
+    <bitmap id="turtle_winter_night_1" filename="face_graphics/winter/night/turtle_winter_night_1.png" />
+    <bitmap id="turtle_winter_night_2" filename="face_graphics/winter/night/turtle_winter_night_2.png" />
+    <bitmap id="turtle_winter_night_3" filename="face_graphics/winter/night/turtle_winter_night_3.png" />
+    <bitmap id="turtle_winter_night_4" filename="face_graphics/winter/night/turtle_winter_night_4.png" />
+    <bitmap id="turtle_winter_night_5" filename="face_graphics/winter/night/turtle_winter_night_5.png" />
+    <bitmap id="turtle_winter_night_6" filename="face_graphics/winter/night/turtle_winter_night_6.png" />
+    <bitmap id="turtle_winter_night_7" filename="face_graphics/winter/night/turtle_winter_night_7.png" />
+    <bitmap id="turtle_winter_night_8" filename="face_graphics/winter/night/turtle_winter_night_8.png" />
+    <bitmap id="turtle_winter_night_9" filename="face_graphics/winter/night/turtle_winter_night_9.png" />
 </drawables>
